@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "project": "TARUNTEjjjj",
   "title": "Tarun’s learning resource index",
-  "fetchedAt": "2026-11-29T12:38:35.358Z",
-  "attemptedAt": "2026-11-29T12:38:20.662Z",
+  "fetchedAt": "2026-11-30T14:30:34.611Z",
+  "attemptedAt": "2026-11-30T14:30:19.586Z",
   "status": "live",
   "errors": [],
   "excludedSeeds": [],
@@ -42,20 +42,20 @@
         "react",
         "teachers"
       ],
-      "stars": 459720,
-      "forks": 47346,
-      "pushedAt": "2026-11-27T12:00:14.000Z",
+      "stars": 459760,
+      "forks": 47355,
+      "pushedAt": "2026-11-30T11:34:54.000Z",
       "license": "BSD-3-Clause",
       "category": "programming",
       "sourceQuery": "repo:freeCodeCamp/freeCodeCamp",
-      "fetchedAt": "2026-11-29T12:38:23.515Z",
+      "fetchedAt": "2026-11-30T14:30:22.452Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "repo:freeCodeCamp/freeCodeCamp"
       ],
-      "score": 68.26,
-      "reason": "Programming foundations resource; 459720 GitHub stars."
+      "score": 68.31,
+      "reason": "Programming foundations resource; 459760 GitHub stars."
     },
     {
       "id": 63476337,
@@ -78,20 +78,20 @@
         "sorting-algorithms",
         "sorts"
       ],
-      "stars": 226535,
-      "forks": 51363,
+      "stars": 226558,
+      "forks": 51371,
       "pushedAt": "2026-11-13T04:28:36.000Z",
       "license": "MIT",
       "category": "programming",
       "sourceQuery": "repo:TheAlgorithms/Python",
-      "fetchedAt": "2026-11-29T12:38:25.860Z",
+      "fetchedAt": "2026-11-30T14:30:24.873Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "repo:TheAlgorithms/Python"
       ],
-      "score": 36.35,
-      "reason": "Programming foundations resource; 226535 GitHub stars."
+      "score": 36.32,
+      "reason": "Programming foundations resource; 226558 GitHub stars."
     },
     {
       "id": 19415064,
@@ -104,21 +104,21 @@
         "courses",
         "curriculum"
       ],
-      "stars": 211672,
-      "forks": 26168,
+      "stars": 211697,
+      "forks": 26172,
       "pushedAt": "2026-11-09T06:27:27.000Z",
       "license": "MIT",
       "category": "programming",
       "sourceQuery": "repo:ossu/computer-science",
-      "fetchedAt": "2026-11-29T12:38:28.211Z",
+      "fetchedAt": "2026-11-30T14:30:27.274Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science topic:curriculum",
         "repo:ossu/computer-science"
       ],
-      "score": 36.1,
-      "reason": "Programming foundations resource; 211672 GitHub stars."
+      "score": 36.08,
+      "reason": "Programming foundations resource; 211697 GitHub stars."
     },
     {
       "id": 332961449,
@@ -135,20 +135,20 @@
         "python",
         "students"
       ],
-      "stars": 4016,
+      "stars": 4017,
       "forks": 129,
       "pushedAt": "2026-11-24T23:44:40.000Z",
       "license": null,
       "category": "programming",
       "sourceQuery": "topic:computer-science topic:curriculum",
-      "fetchedAt": "2026-11-29T12:38:21.123Z",
+      "fetchedAt": "2026-11-30T14:30:20.013Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science topic:curriculum"
       ],
-      "score": 27.9,
-      "reason": "Programming foundations resource; 4016 GitHub stars."
+      "score": 27.87,
+      "reason": "Programming foundations resource; 4017 GitHub stars."
     },
     {
       "id": 75077147,
@@ -183,13 +183,13 @@
       "license": null,
       "category": "programming",
       "sourceQuery": "topic:computer-science topic:curriculum",
-      "fetchedAt": "2026-11-29T12:38:21.123Z",
+      "fetchedAt": "2026-11-30T14:30:20.013Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science topic:curriculum"
       ],
-      "score": 24.18,
+      "score": 24.15,
       "reason": "Programming foundations resource; 835 GitHub stars."
     },
     {
@@ -214,7 +214,7 @@
       "license": "MIT",
       "category": "foundations",
       "sourceQuery": "topic:neural-network topic:from-scratch",
-      "fetchedAt": "2026-11-29T12:38:30.589Z",
+      "fetchedAt": "2026-11-30T14:30:29.794Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
@@ -229,20 +229,20 @@
       "url": "https://github.com/karpathy/micrograd",
       "description": "A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-like API",
       "topics": [],
-      "stars": 19178,
-      "forks": 3048,
+      "stars": 19194,
+      "forks": 3052,
       "pushedAt": "2026-08-03T04:04:05.000Z",
       "license": "MIT",
       "category": "foundations",
       "sourceQuery": "repo:karpathy/micrograd",
-      "fetchedAt": "2026-11-29T12:38:33.014Z",
+      "fetchedAt": "2026-11-30T14:30:32.207Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "repo:karpathy/micrograd"
       ],
-      "score": 48.97,
-      "reason": "Neural network foundations resource; 19178 GitHub stars."
+      "score": 48.95,
+      "reason": "Neural network foundations resource; 19194 GitHub stars."
     },
     {
       "id": 152166877,
@@ -275,7 +275,7 @@
       "license": null,
       "category": "foundations",
       "sourceQuery": "repo:d2l-ai/d2l-en",
-      "fetchedAt": "2026-11-29T12:38:35.358Z",
+      "fetchedAt": "2026-11-30T14:30:34.611Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
