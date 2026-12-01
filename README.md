@@ -20,6 +20,12 @@ At Outlier and Mercor, I perform **Side-by-Side (SxS) model evaluations, AI code
 
 [Visit my 3D portfolio](https://tarun-tej.pages.dev/) · [Browse my repositories](https://github.com/TARUNTEjjjj?tab=repositories)
 
+## Selected contributions
+
+- **Marked** — I found a Markdown parser change that silently replaced a literal tab inside a quoted code block. The merged fix includes an exact-output regression test based on my example. [My review](https://github.com/markedjs/marked/pull/4222#discussion_r4604204966) · [Author’s fix and test](https://github.com/markedjs/marked/pull/4222#discussion_r4604733319)
+- **Chart.js** — I checked which points survive when a chart’s final bucket contains tied minima or maxima. The PR author added tests for ties and for extrema arriving in either order. [My review](https://github.com/chartjs/Chart.js/pull/12341#discussion_r4604533708) · [Author’s follow-up](https://github.com/chartjs/Chart.js/pull/12341#discussion_r4752455411)
+- **StormSignal** — I fixed warning cancellations that could hide a different alert, preserved the highest severity when combining duplicates, and corrected incomplete map outlines and the 24-hour forecast comparison. [Merged changes and regression tests](https://github.com/TARUNTEjjjj/stormsignal/pull/38)
+
 ## Featured projects
 
 ### StormSignal · 3D atmospheric Earth & weather with evidence
