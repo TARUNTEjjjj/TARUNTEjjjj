@@ -26,6 +26,16 @@ At Outlier and Mercor, I perform **Side-by-Side (SxS) model evaluations, AI code
 - **Chart.js** — I checked which points survive when a chart’s final bucket contains tied minima or maxima. The PR author added tests for ties and for extrema arriving in either order. [My review](https://github.com/chartjs/Chart.js/pull/12341#discussion_r4604533708) · [Author’s follow-up](https://github.com/chartjs/Chart.js/pull/12341#discussion_r4752455411)
 - **StormSignal** — I fixed warning cancellations that could hide a different alert, preserved the highest severity when combining duplicates, and corrected incomplete map outlines and the 24-hour forecast comparison. [Merged changes and regression tests](https://github.com/TARUNTEjjjj/stormsignal/pull/38)
 
+<details>
+<summary>More upstream reviews and acknowledgments</summary>
+
+- **mathjs** — I reported a unit-conversion expression that parsed incorrectly when mixed with addition. A maintainer credited the finding and scheduled a parser follow-up for v16. [Maintainer’s acknowledgment](https://github.com/josdejong/mathjs/issues/1305#issuecomment-7017071324)
+- **Apache ECharts** — I supplied the Kathmandu case that exposed a missing date-axis tick after a historical time change. The author added the case to the tests and corrected how the axis resets to midnight. [Fix and regression test](https://github.com/apache/echarts/pull/21832#discussion_r4616135905)
+- **date-fns** — I suggested historical Monrovia and Dublin dates that exposed a sign error in timezone offsets. The author added both to the regression suite. [Author’s test results](https://github.com/date-fns/date-fns/pull/4461#discussion_r4610347806)
+- **Mermaid** — I reported that square brackets in flowchart labels parsed differently depending on the node shape. The PR author documented the lexer fix and five tests for trapezoid and ellipse labels. [Review and follow-up](https://github.com/mermaid-js/mermaid/pull/8812#discussion_r4706719196)
+
+</details>
+
 ## Featured projects
 
 ### StormSignal · 3D atmospheric Earth & weather with evidence
