@@ -1,8 +1,7 @@
 <!--
-  The images below are generated: edit profile.json (banner text, tech stack) and the
-  "Build profile" workflow redraws them. `python3 scripts/build.py` redraws the banner and
-  stack locally. The activity card is not shown here, so the workflow no longer draws it;
-  scripts/build.py explains how to preview it or bring it back.
+  The images below are generated: edit profile.json (banner text, tech stack) and run
+  `python3 scripts/build.py` locally to redraw the banner and stack. The activity card is
+  not shown here; scripts/build.py explains how to preview it or bring it back.
 -->
 
 <picture>
@@ -106,7 +105,7 @@ For reviewable work, start with [StormSignal's commits](https://github.com/TARUN
   <img alt="A snake eating Tarun Tej's contribution graph" src="assets/snake-light.svg" width="100%">
 </picture>
 
-<p align="right"><sub>Cards drawn by <a href="scripts/build.py">scripts/build.py</a> and refreshed daily by GitHub Actions · most logos via <a href="https://simpleicons.org">Simple Icons</a> (C++, Python and pandas: their owners' official logos); HTML5 logo by W3C and Git logo by Jason Long, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · <a href="THIRD_PARTY_NOTICES.md">all credits</a></sub></p>
+<p align="right"><sub>Cards drawn by <a href="scripts/build.py">scripts/build.py</a> · most logos via <a href="https://simpleicons.org">Simple Icons</a> (C++, Python and pandas: their owners' official logos); HTML5 logo by W3C and Git logo by Jason Long, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · <a href="THIRD_PARTY_NOTICES.md">all credits</a></sub></p>
 
 <details>
 <summary>Preview and validate profile cards locally</summary>
@@ -127,4 +126,4 @@ these offline paths; pull requests run the same checks without a write token.
 
 ## GitHub resource collection
 
-Explore the project-specific [resource catalog](resources/README.md): curated references, star-ranked discovery, dated source metadata, cached failure recovery and an optional read-only server API. The repository includes a daily refresh workflow; hosted sites still follow their existing deployment process.
+Explore the project-specific [resource catalog](resources/README.md): curated references, star-ranked discovery, dated source metadata, cached failure recovery and an optional read-only server API. The catalog snapshot is updated manually rather than by scheduled GitHub Actions; hosted sites still follow their existing deployment process.
