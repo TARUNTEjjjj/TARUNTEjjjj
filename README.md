@@ -29,6 +29,7 @@ At Outlier and Mercor, I perform **Side-by-Side (SxS) model evaluations, AI code
 <details>
 <summary>More upstream reviews and acknowledgments</summary>
 
+- **mathjs expression trees** — In an AI-assisted review, I found that `reassociate` skipped sums inside arrays and other nested expressions. I also reported two errors in the TypeScript declarations. The maintainer fixed all three on the PR branch. [My review](https://github.com/josdejong/mathjs/pull/3805#pullrequestreview-5944552169) · [Maintainer’s confirmation](https://github.com/josdejong/mathjs/pull/3805#issuecomment-7004421320)
 - **Chart.js** — I checked which points survive when a chart’s final bucket contains tied minima or maxima. The PR author added tests for ties and for extrema arriving in either order. [My review](https://github.com/chartjs/Chart.js/pull/12341#discussion_r4604533708) · [Author’s follow-up](https://github.com/chartjs/Chart.js/pull/12341#discussion_r4752455411)
 - **Apache ECharts** — I supplied the Kathmandu case that exposed a missing date-axis tick after a historical time change. The author added the case to the tests and corrected how the axis resets to midnight. [Fix and regression test](https://github.com/apache/echarts/pull/21832#discussion_r4616135905)
 - **date-fns** — I suggested historical Monrovia and Dublin dates that exposed a sign error in timezone offsets. The author added both to the regression suite. [Author’s test results](https://github.com/date-fns/date-fns/pull/4461#discussion_r4610347806)
