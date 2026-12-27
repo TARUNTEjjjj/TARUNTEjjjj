@@ -52,11 +52,16 @@ PATH_DATA = re.compile(r"[ \t\r\n]*[Mm][MmLlHhVvCcSsQqTtAaZz0-9.,+\-eE \t\r\n]*"
 def load_json(path: Path, fix: str) -> dict:
     """A hand-edited JSON file, refusing duplicate keys (json would silently keep the last one)."""
     def no_duplicates(pairs):
-        keys = [key for key, _ in pairs]
-        repeated = sorted({key for key in keys if keys.count(key) > 1})
+        values = {}
+        duplicates = set()
+        for key, value in pairs:
+            if key in values:
+                duplicates.add(key)
+            values[key] = value
+        repeated = sorted(duplicates)
         if repeated:
             sys.exit(f"{path.name}: duplicate key {', '.join(repeated)}; {fix}")
-        return dict(pairs)
+        return values
 
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicates)
 
@@ -137,6 +142,15 @@ def write(path: Path, content: str) -> None:
     print(f"  wrote {path} ({len(content.encode()) / 1024:.1f} KB)")
 
 
+def calendar_day(text: str) -> date:
+    # Some Python versions also accept compact and week-based ISO spellings.
+    # Require a single spelling so one day cannot be counted under two keys.
+    value = date.fromisoformat(text)
+    if value.isoformat() != text:
+        raise ValueError("Expected YYYY-MM-DD")
+    return value
+
+
 def snapshot_summary(path: Path, profile: dict, today: Optional[date]) -> stats.Summary:
     """A --data stats snapshot, summarized; a missing key is named instead of crashing.
 
@@ -146,14 +160,20 @@ def snapshot_summary(path: Path, profile: dict, today: Optional[date]) -> stats.
     """
     def day(key: str) -> date:
         try:
-            return date.fromisoformat(key)
+            return calendar_day(key)
         except ValueError:
             sys.exit(f"{path}: days key {key!r} is not a YYYY-MM-DD date; "
                      "scripts/sample-stats.json shows the format.")
 
     raw = load_json(path, "keep one value per snapshot field or date.")
     try:
-        days = [day(key) for key in raw["days"]]
+        if not isinstance(raw, dict) or not isinstance(raw["days"], dict):
+            sys.exit(f"{path}: expected a days object mapping YYYY-MM-DD dates to counts.")
+        days = []
+        for key, count in raw["days"].items():
+            days.append(day(key))
+            if type(count) is not int or count < 0:
+                sys.exit(f"{path}: count for {key} must be a nonnegative integer.")
         if today is None:
             today = max(days) if days else datetime.now(timezone.utc).date()
         return stats.summarize(raw, profile, today)
@@ -193,7 +213,7 @@ def main(argv=None) -> None:
                       help="also draw the activity card from public GitHub data (GitHub Actions only)")
     card.add_argument("--data", type=Path, help="preview: also draw the activity card, from this stats snapshot "
                                                 "(scripts/sample-stats.json shows the format)")
-    parser.add_argument("--today", type=date.fromisoformat,
+    parser.add_argument("--today", type=calendar_day,
                         help="treat this YYYY-MM-DD as today (default: the --data snapshot's last day, "
                              "else the current UTC date)")
     parser.add_argument("--output-dir", type=Path,

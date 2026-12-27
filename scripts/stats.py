@@ -96,17 +96,36 @@ def _parse_time(stamp: str) -> datetime:
     return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
 
 
+def _next_cursor(page: dict, seen: set, connection: str) -> Optional[str]:
+    """Reject a stalled or cyclic connection before issuing another request."""
+    info = page["pageInfo"]
+    if info["hasNextPage"] is False:
+        return None
+    cursor = info.get("endCursor")
+    if info["hasNextPage"] is not True or not isinstance(cursor, str) or not cursor or cursor in seen:
+        raise RuntimeError(f"Invalid GitHub pagination for {connection}")
+    seen.add(cursor)
+    return cursor
+
+
 def _languages(page: dict, owner: str, name: str, token: str) -> list:
     """Every language of one repository, starting from the page USER_QUERY returned."""
-    edges = list(page["edges"])
-    while page["pageInfo"]["hasNextPage"]:
-        variables = {"owner": owner, "name": name, "cursor": page["pageInfo"]["endCursor"]}
+    languages, names, cursors = [], set(), set()
+    while True:
+        cursor = _next_cursor(page, cursors, "languages")
+        for edge in page["edges"]:
+            node = edge["node"]
+            if node["name"] in names:
+                raise RuntimeError(f"Overlapping language pages for {owner}/{name}")
+            names.add(node["name"])
+            languages.append({"name": node["name"], "color": node["color"], "size": edge["size"]})
+        if cursor is None:
+            return languages
+        variables = {"owner": owner, "name": name, "cursor": cursor}
         repo = _graphql(LANGUAGES_QUERY, variables, token)["repository"]
         if repo is None:
             raise RuntimeError(f"GitHub repository {owner}/{name} not found")
         page = repo["languages"]
-        edges += page["edges"]
-    return [{"name": e["node"]["name"], "color": e["node"]["color"], "size": e["size"]} for e in edges]
 
 
 def fetch(login: str, token: str, now: Optional[datetime] = None) -> dict:
@@ -124,20 +143,27 @@ def fetch(login: str, token: str, now: Optional[datetime] = None) -> dict:
         "issueSearch": f"author:{login} is:issue is:public",
     }
     user, repos, cursor = None, [], None
+    names, cursors = set(), set()
     while True:
         data = _graphql(USER_QUERY, {**variables, "cursor": cursor}, token)
         user = data["user"]
         if user is None:
             raise RuntimeError(f"GitHub user {login!r} not found")
         page = user["repositories"]
-        repos += [{
-            "name": r["name"],
-            "stars": r["stargazerCount"],
-            "languages": _languages(r["languages"], user["login"], r["name"], token),
-        } for r in page["nodes"]]
-        if not page["pageInfo"]["hasNextPage"]:
+        cursor = _next_cursor(page, cursors, "repositories")
+        for repo in page["nodes"]:
+            # A repository moving between pages would inflate stars and code totals.
+            key = repo["name"].casefold()
+            if key in names:
+                raise RuntimeError("Overlapping GitHub repository pages")
+            names.add(key)
+            repos.append({
+                "name": repo["name"],
+                "stars": repo["stargazerCount"],
+                "languages": _languages(repo["languages"], user["login"], repo["name"], token),
+            })
+        if cursor is None:
             break
-        cursor = page["pageInfo"]["endCursor"]
 
     joined = _parse_time(user["createdAt"])
     ranges = {}

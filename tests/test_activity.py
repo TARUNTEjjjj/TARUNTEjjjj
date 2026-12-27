@@ -137,6 +137,58 @@ class LanguageFetchTests(unittest.TestCase):
             fetch(github)
 
 
+class PaginationTests(unittest.TestCase):
+    def test_repositories_and_language_lists_have_independent_cursors(self):
+        github = FakeGitHub(repos={repo: [(f"L{i}", 1) for i in range(101)] for repo in ("one", "two")})
+        requests = []
+
+        def query(text, variables, token):
+            result = github(text, variables, token)
+            if text == stats.USER_QUERY:
+                requests.append(variables["cursor"])
+                page = result["user"]["repositories"]
+                first = variables["cursor"] is None
+                page["nodes"] = [page["nodes"][0 if first else 1]]
+                page["pageInfo"] = {"hasNextPage": first, "endCursor": "100"}
+            return result
+
+        repos = fetch(query)["repos"]
+        self.assertEqual(requests, [None, "100"])
+        self.assertEqual([(r["name"], len(r["languages"])) for r in repos], [("one", 101), ("two", 101)])
+
+    def test_missing_and_cyclic_cursors_fail_before_repeating_a_request(self):
+        for connection in ("repositories", "languages"):
+            for replies in ([None], [""], ["1", "2", "1"]):
+                with self.subTest(connection=connection, replies=replies):
+                    github = FakeGitHub(repos={"app": []})
+                    cursors = iter(replies)
+
+                    def query(text, variables, token):
+                        result = github(text, variables, token)
+                        if text == stats.LANGUAGES_QUERY:
+                            page = result["repository"]["languages"]
+                        else:
+                            page = result["user"]["repositories"]
+                            if connection == "languages":
+                                page = page["nodes"][0]["languages"]
+                            else:
+                                page["nodes"] = []
+                        page["pageInfo"] = {"hasNextPage": True, "endCursor": next(cursors)}
+                        return result
+
+                    with self.assertRaisesRegex(RuntimeError, "pagination for " + connection):
+                        fetch(query)
+                    self.assertEqual(len(github.queries), len(replies))
+
+    def test_overlapping_pages_cannot_inflate_stars_or_language_bytes(self):
+        github = FakeGitHub(repos={"App": [], "app": []})
+        with self.assertRaisesRegex(RuntimeError, "Overlapping GitHub repository"):
+            fetch(github)
+        languages = [(f"L{i}", 2) for i in range(100)] + [("L0", 1)]
+        with self.assertRaisesRegex(RuntimeError, "Overlapping language"):
+            fetch(FakeGitHub(repos={"app": languages}))
+
+
 class SnapshotShapeTests(unittest.TestCase):
     def test_sample_snapshot_has_the_shape_fetch_returns(self):
         fetched = fetch(FakeGitHub(repos={"app": [("Python", 10)]}, days={"2026-11-09": 1}))

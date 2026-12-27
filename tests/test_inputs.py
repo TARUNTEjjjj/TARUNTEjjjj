@@ -223,7 +223,7 @@ class SnapshotTests(unittest.TestCase):
         # a hand-written "2026-11-9" must stop the preview with its name, not with a bare ValueError.
         sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
         advice = "is not a YYYY-MM-DD date; scripts/sample-stats.json shows the format."
-        for key in ("2026-11-9", "9 Nov 2026", "2026-02-30"):
+        for key in ("2026-11-9", "9 Nov 2026", "2026-02-30", "20261109", "2026-W46-1"):
             for today in ((), ("--today", "2026-11-09")):
                 with self.subTest(key=key, today=today), tempfile.TemporaryDirectory() as temporary:
                     snapshot, out = Path(temporary) / "snapshot.json", Path(temporary) / "out"
@@ -232,6 +232,26 @@ class SnapshotTests(unittest.TestCase):
                         run_build("--data", snapshot, "--output-dir", out, *today)
                     self.assertEqual(str(stopped.exception), f"{snapshot}: days key {key!r} {advice}")
                     self.assertFalse(out.exists())
+
+    def test_invalid_day_counts_stop_before_output(self):
+        sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
+        for days in [None, [], {"2026-11-09": -1}, {"2026-11-09": True},
+                     {"2026-11-09": "2"}, {"2026-11-09": 0.5}]:
+            with self.subTest(days=days), tempfile.TemporaryDirectory() as temporary:
+                snapshot, out = Path(temporary) / "snapshot.json", Path(temporary) / "out"
+                snapshot.write_text(json.dumps({**sample, "days": days}), encoding="utf-8")
+                with self.assertRaises(SystemExit):
+                    run_build("--data", snapshot, "--output-dir", out)
+                self.assertFalse(out.exists())
+
+    def test_large_input_reports_sorted_duplicate_fields(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            snapshot = Path(temporary) / "many.json"
+            first = json.dumps({str(i): i for i in range(25_000)})
+            snapshot.write_text(first[:-1] + ', "74": 0, "10": 0, "74": 1}', encoding="utf-8")
+            with self.assertRaises(SystemExit) as error:
+                build.load_json(snapshot, "remove duplicates")
+            self.assertIn("duplicate key 10, 74", str(error.exception))
 
     def test_missing_snapshot_file_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temporary:
