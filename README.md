@@ -6,18 +6,62 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Tarun Tej — Python Programmer, AI/ML Learner and AI Code Evaluator" src="assets/header-light.svg" width="100%">
+  <img alt="Tarun Tej — 3D maps, scientific software and AI code review" src="assets/header-light.svg" width="100%">
 </picture>
 
 ## About me
 
-**Python & C++20 Systems Engineer · 3D WebGL2 Builder · AI Code Evaluator**
+I’m Tarun Tej. I build interactive maps and scientific tools with **TypeScript, WebGL2, Python and C++20**. My projects range from exploring a city in 3D to checking the last digit of a repeating decimal. I also build native macOS tools with SwiftUI.
 
-I'm Tarun Tej. I build **interactive 3D WebGL2 simulations and scientific tools** (React, TypeScript, GLSL shaders, Canvas2D fallbacks), **memory-safe C++20 and SwiftUI native applications**, and **first-principles NumPy/PyTorch neural networks** backed by property-based fuzzing, differential oracles, and accessibility testing.
+At Outlier and Mercor, I compare model responses, review AI-generated code and design prompts that expose reasoning errors. I’m interested in opportunities in scientific computing, machine learning, systems programming, interactive graphics and AI evaluation.
 
-At Outlier and Mercor, I perform **Side-by-Side (SxS) model evaluations, AI code reviews, and adversarial prompt engineering** to test reasoning depth, instruction adherence, and code correctness for frontier LLMs. I am looking for opportunities in **Python / AI/ML engineering, C++20 / systems tooling, interactive 3D web engineering, and AI code evaluation**.
+[Portfolio](https://tarun-tej.pages.dev/) · [Latest portfolio preview](https://86a496e3.tarun-tej.pages.dev/) · [Repositories](https://github.com/TARUNTEjjjj?tab=repositories) · [Contribution grid](https://github.com/TARUNTEjjjj?tab=overview#js-contribution-activity-description)
 
-[Visit my 3D portfolio](https://tarun-tej.pages.dev/) · [Browse my repositories](https://github.com/TARUNTEjjjj?tab=repositories)
+## StormSignal · From globe to street level
+
+[![Chennai at zoom 16.7 in StormSignal, showing mapped buildings around Jawaharlal Nehru Stadium](assets/stormsignal-chennai.png)](https://c1e94dc9.stormsignal-weather.pages.dev/)
+
+[Explore the preview](https://c1e94dc9.stormsignal-weather.pages.dev/) · [Live site](https://stormsignal-weather.pages.dev/) · [Review the changes](https://github.com/TARUNTEjjjj/stormsignal/compare/16ec1bb7933b49374c26ac3d31d3076a44fcd377...a3b02d8e410de4ed74b009329c42440830cbe8f9) · [Map coverage and tests](https://github.com/TARUNTEjjjj/stormsignal/blob/main/docs/street-map-and-capacity.md)
+
+Open **Full workspace → Explore 3D buildings**. Zoom to level 20, switch between the tilted and overhead views, then return to the globe. The street map uses [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap](https://www.openstreetmap.org/copyright). Building coverage varies and heights may be estimated.
+
+I spread out automatic warning checks and limited the number of simultaneous requests to upstream feeds. When India’s SACHET service returns an HTML index, StormSignal checks the linked XML bulletins before showing a warning. It flags stale regional coverage as unverified.
+
+<details>
+<summary>Globe view and verification</summary>
+
+[![StormSignal’s weather globe showing NASA imagery over North America](https://raw.githubusercontent.com/TARUNTEjjjj/stormsignal/main/docs/images/aurora-globe-desktop.jpg)](https://stormsignal-weather.pages.dev/)
+
+The globe uses three.js, custom shaders and NASA imagery. Data saver mode skips the 3D scene and background polling. Offline mode keeps dated briefings available.
+
+I ran 888 automated tests and checked the Chennai preview with a mouse and emulated touch. A local test of 25,000 follow-up requests over 35 seconds passed with simulated providers. Hosted capacity for 25,000 concurrent users remains unverified.
+
+</details>
+
+## Interactive projects
+
+The preview links open the builds I tested in December 2026. Live sites can run earlier releases.
+
+| Project | Recent work | Preview |
+| --- | --- | --- |
+| [Attention Atlas](https://github.com/TARUNTEjjjj/attention-atlas) | Step through a network, switch to a top view and recover the scene after a graphics reset. | [Open](https://2d43c0e3.attention-atlas.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/attention-atlas/compare/f992ecc9eee0ad89a7340fa8d36e6f884b60693f...9b909dffc41f75f0fcae650f8d415e4e974dc9fc) |
+| [Avenquellis](https://github.com/TARUNTEjjjj/avenquellis-web) | Restore the 3D camera, cancel question generation and recover offline files. Hosted AI grading and handwriting are disabled in this preview. | [Open](https://c4b7f812.avenquellis.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/avenquellis-web/compare/8a1686961fa1a8dd353000144ddb61b20d9e17ea...496c6bfbb250d41024d612bd19950fbd6899eff8) |
+| [Axiom SAT Math](https://github.com/TARUNTEjjjj/axiom-sat) | Resume one-finger rotation after a pinch and keep timed grading consistent across tabs. [Draft update](https://github.com/TARUNTEjjjj/axiom-sat/pull/18) | [Open](https://bdf063a0.axiom-sat.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/axiom-sat/compare/2e4536c1aeaeaed75858c9bc53a7a810b0ae576f...912476a84b874aa77d9382de303e95977358db18) |
+| [Forge Learning Academy](https://github.com/TARUNTEjjjj/forge-learning-academy) | Pause the 3D map offscreen and recover the Python runtime after a failed file check. All 16 hosted Python scenarios passed. | [Open](https://f1c747ed.forge-learning-academy.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/forge-learning-academy/compare/22a4d485dc9ab3fb47b0bb37b98bddad6eb6d4b2...3875134e8c431561bb11745766b660b9ef5e0914) |
+| [Neural Math Lab](https://github.com/TARUNTEjjjj/neural-math-lab) | Explore 3D loss surfaces and track lessons across tabs in the same browser. The Python implementation includes numerical gradient checks. | [Open](https://584a22ca.neural-math-lab.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/neural-math-lab/compare/d0e6425e84960c526211d4a8a279e00367087e6a...8645226cca6fe257b9fd18769d89e3b5d6e14b5e) |
+| [3D Portfolio](https://github.com/TARUNTEjjjj/tarun-tej-portfolio) | Orbit with the keyboard and keep filters through reloads. The optional compressed 3D library transfer fell from 422 KB to 140 KB. | [Open](https://86a496e3.tarun-tej.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/tarun-tej-portfolio/compare/962aff2d21acf794089000bcf7966bb34c969ae6...55e94975bd5964187684583a49f0635a505dedef) |
+| [Vedaris JEE](https://github.com/TARUNTEjjjj/vedaris-jee) | Reuse chemistry meshes and share verified paper downloads. The automated browser suite passed 43 checks. Manual accessibility and device checks are pending. | [Open](https://76851bf3.vedaris-jee.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/vedaris-jee/compare/9da6c5eeaada5181807072775df897186c56becc...a74b90230795e5490e5b82a0d7a93b99e5f384cc) |
+
+## Systems, mathematics and developer tools
+
+| Project | What changed |
+| --- | --- |
+| [PocketKV](https://github.com/TARUNTEjjjj/pocketkv) | Reused a snapshot buffer while checking individual records and made the CLI report invalid arguments and failed writes consistently. [Diff](https://github.com/TARUNTEjjjj/pocketkv/compare/c08a14534314fe371c1010c8dd4d80d6e59960bc...8547eb07397cd026b0daf6508c547517c0a33d52) |
+| [AxiomMath](https://github.com/TARUNTEjjjj/axiom-math) | Fixed recurring decimals whose cycles end exactly at the 64-digit limit and checked concurrent evaluation. [Diff](https://github.com/TARUNTEjjjj/axiom-math/compare/1e70df03a9e92d543b82e5cc4ca7b4b4bd9c14db...6f616cae4a27a942e90cdc76c3a181d0ced214e8) |
+| [Avenquellis Question Engine](https://github.com/TARUNTEjjjj/avenquellis-question-engine) | Separated practice questions from solution validation. Compared 25,000 seeded results with the previous implementation. [Diff](https://github.com/TARUNTEjjjj/avenquellis-question-engine/compare/13a3f1216cd9764fd2669d4331f0d2bb379eff47...0832c6354550778d8bd735d279cd744f4079c374) |
+| [Avenquellis Proof Grader](https://github.com/TARUNTEjjjj/avenquellis-proof-grader) | Stopped unnecessary work when a client disconnects and rejected truncated messages before diagnostics. [Diff](https://github.com/TARUNTEjjjj/avenquellis-proof-grader/compare/5bf9f5cefceb19b516393ba877489bc82360e008...b75e5c0879c97795ffaeab9e3d785b02b141a2c5) |
+| [Forge for Mac](https://github.com/TARUNTEjjjj/forge-macos) | Bounded journal lookups, added cancellation and clarified which drafts a backup omits. Tested search with 20,000 saved sessions. [Diff](https://github.com/TARUNTEjjjj/forge-macos/compare/3834557a6598495f2a74b6d2dcdda1970ba537cf...89b881bda438dce766c35af8697547af5f486803) |
+| [Fraction.js · my fork](https://github.com/TARUNTEjjjj/Fraction.js) | Corrected negative half ties in `roundTo`, checked TypeScript overloads and made repeat builds reproducible. These changes are in my fork. [Diff](https://github.com/TARUNTEjjjj/Fraction.js/compare/9aa0f355e5d6c25d10bce7a7ab25a3a4bd074942...92b00931707941d7f677025c240e8655ba8cb5cc) |
 
 ## Selected contributions
 
@@ -37,60 +81,6 @@ At Outlier and Mercor, I perform **Side-by-Side (SxS) model evaluations, AI code
 
 </details>
 
-## Featured projects
-
-### StormSignal · 3D atmospheric Earth & weather with evidence
-
-[![StormSignal in Full workspace: the 3D globe shows NASA's 18 November 2026 satellite mosaic over North America, with New York City selected](https://raw.githubusercontent.com/TARUNTEjjjj/stormsignal/main/docs/images/aurora-globe-desktop.jpg)](https://stormsignal-weather.pages.dev/)
-
-A weather workspace that pairs an interactive WebGL 2 3D globe and custom atmospheric shaders with multi-agency forecasts, model disagreement, and official warning coverage, never treating missing data as an all-clear.
-
-**React 19 · TypeScript · three.js / WebGL 2 · Custom GLSL · Cloudflare Pages Worker · NASA GIBS**
-
-- **Interactive 3D globe & atmosphere:** NASA's finished daily satellite mosaic rendered with sun-position day/night lighting, Fresnel atmospheric rim & volumetric cloud shaders, live official warning overlays, and full keyboard orbit controls.
-- **Official warnings with honest limits:** Integrates NWS, PAGASA, BMKG, IMD, India's SACHET feeds, and participating WMO authorities via a Cloudflare Worker gateway; unreachable sources stay clearly marked unavailable.
-- **Resilient across connections:** Data saver mode (zero 3D or background polling), Full workspace (3D globe, maps, and reports), and Offline only mode (dated briefings and self-contained field kit).
-- **Engineering record:** Automated React/three.js scene suites, differential GLSL shader testing, WCAG AA accessibility verification (pausable motion, visible focus, keyboard-only controls), and published verification records.
-
-[Try StormSignal](https://stormsignal-weather.pages.dev/) · [Read the source](https://github.com/TARUNTEjjjj/stormsignal) · [UI case study](https://github.com/TARUNTEjjjj/stormsignal/blob/main/docs/ui-case-study.md) · [Verification record](https://github.com/TARUNTEjjjj/stormsignal/blob/main/docs/verification.md)
-
-### Neural Math Lab · 3D manifold studio & neural networks from first principles
-
-[![Training and validation loss in the Neural Math Lab moons experiment](https://raw.githubusercontent.com/TARUNTEjjjj/neural-math-lab/main/examples/moons/learning.svg)](https://neural-math-lab.pages.dev/)
-
-Understand neural network mechanics from exact tensor equations rather than opaque abstractions — featuring an interactive **WebGL2 3D Manifold Studio** (3D loss landscapes, decision surfaces, and 3D computation graphs) plus a Canvas2D software projection fallback.
-
-**Python · NumPy · PyTorch · WebGL2 / GLSL · Optimization (SGD & Adam) · Cloudflare Pages**
-
-- **First-principles mathematics:** Explicit forward/backward passes for Sigmoid, Tanh, and ReLU activations, numerical finite-difference gradient/Hessian checks, and saturation stability analysis.
-- **Interactive 3D surface explorer:** Drag/keyboard 3D camera orbit, surface parameter morphing, and GPU-accelerated Phong lighting for XOR, Moons, Circles, and Iris experiments.
-- **Zero-dependency portability:** Self-contained offline HTML/SVG experiment reports and checkpoint replay without runtime server requirements.
-
-[Try Neural Math Lab](https://neural-math-lab.pages.dev/) · [Read the source](https://github.com/TARUNTEjjjj/neural-math-lab)
-
-## More of what I'm building
-
-### Interactive 3D web platforms
-
-| Area | Project | Highlights |
-| --- | --- | --- |
-| **Mathematics & geometry** | [Axiom SAT Math](https://github.com/TARUNTEjjjj/axiom-sat) · [Live app](https://axiom-sat.pages.dev/) | WebGL2 3D Geometry Studio (conic sections, solids, vector fields), 31 seeded templates, offline storage, and cross-browser Playwright/Axe verification. |
-| **AI learning interfaces** | [Attention Atlas](https://github.com/TARUNTEjjjj/attention-atlas) · [Live guide](https://attention-atlas.pages.dev/) | Interactive 3D WebGL2 tensor & self-attention manifold explorer alongside live CNN, RNN, and Transformer matrix explanations. |
-| **Differential geometry & WebAssembly** | [Avenquellis](https://github.com/TARUNTEjjjj/avenquellis-web) | WebGL2 PBR/Fresnel 3D minimal surfaces & geodesic tracer (Torus, Möbius, Saddle, Enneper) paired with C++/WebAssembly exact verification and offline Service Worker. |
-| **Timed JEE physics & math** | [Vedaris JEE](https://github.com/TARUNTEjjjj/vedaris-jee) · [Live workspace](https://vedaris-jee.pages.dev/) | Interactive WebGL2 3D physics/chemistry/math visualizers (PCM3D), historical papers, WCAG AA focus/keyboard support, and offline local progress. |
-| **Coding curriculum (Web)** | [Forge Learning Academy](https://github.com/TARUNTEjjjj/forge-learning-academy) | Interactive 3D WebGL2 learning archipelago + in-browser Python, C++, Git, and algorithms labs with reduced-motion fallback. |
-| **Portfolio** | [tarun-tej-portfolio](https://github.com/TARUNTEjjjj/tarun-tej-portfolio) · [Live site](https://tarun-tej.pages.dev/) | Custom sub-100 KB WebGL2 3D interactive developer portfolio engineered for instant first load and accessible motion. |
-
-### Native C++20, SwiftUI & verification tools
-
-| Domain | Project | Highlights |
-| --- | --- | --- |
-| **Systems storage (C++20)** | [PocketKV](https://github.com/TARUNTEjjjj/pocketkv) | Append-only KV store with CRC32 checksums, file locking, atomic snapshots, `--json` CLI output, `inspect` space-amplification forensics, and bitflip/truncation fuzz tests. |
-| **Exact arithmetic (C++20)** | [AxiomMath](https://github.com/TARUNTEjjjj/axiom-math) | Exact 64/128-bit rational & expression engine with `cf` continued-fraction convergents, `--json` repeating-decimal/IEEE-754 deltas, and Farey/parser fuzzing vs Python `Fraction`. |
-| **Question synthesis (C++20 & JS)** | [Avenquellis Question Engine](https://github.com/TARUNTEjjjj/avenquellis-question-engine) | Deterministic math problem engine with `analyze` / `analyze-bank` Shannon topic entropy telemetry and statistical/Unicode C++↔JS differential fuzzing. |
-| **Proof verification (C++20 & WASM)** | [Avenquellis Proof Grader](https://github.com/TARUNTEjjjj/avenquellis-proof-grader) | Bounded proof-certificate checker with `diagnose` dependency-DAG soundness analysis, `--pretty` output, and adversarial Bézout/Wilson/QWK calibration fuzzing. |
-| **Native desktop (SwiftUI)** | [Forge for Mac](https://github.com/TARUNTEjjjj/forge-macos) | Native macOS SwiftUI workspace with animated 3D orbital chapter prisms, interactive card tilt, `--diagnostics` JSON CLI, and property-based journal/search oracle checks. |
-
 ## Tech stack
 
 <picture>
@@ -100,12 +90,9 @@ Understand neural network mechanics from exact tensor equations rather than opaq
 
 ## GitHub activity
 
-For reviewable work, start with [StormSignal's commits](https://github.com/TARUNTEjjjj/stormsignal/commits/main/) and [pull requests](https://github.com/TARUNTEjjjj/stormsignal/pulls?q=is%3Apr). The contribution graph records activity; code, explanations and verification provide the context behind it.
+[View my contribution history](https://github.com/TARUNTEjjjj?tab=overview#js-contribution-activity) · [Browse my pull requests](https://github.com/pulls?q=is%3Apr+author%3ATARUNTEjjjj) · [Profile renderer and tests](https://github.com/TARUNTEjjjj/TARUNTEjjjj)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg">
-  <img alt="A snake eating Tarun Tej's contribution graph" src="assets/snake-light.svg" width="100%">
-</picture>
+GitHub keeps the contribution calendar below this profile up to date. I also maintain the tools that draw the banner and technology cards. The latest changes catch incomplete pagination, duplicate dates and invalid counts before a snapshot is used.
 
 <p align="right"><sub>Cards drawn by <a href="scripts/build.py">scripts/build.py</a> · most logos via <a href="https://simpleicons.org">Simple Icons</a> (C++, Python and pandas: their owners' official logos); HTML5 logo by W3C and Git logo by Jason Long, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · <a href="THIRD_PARTY_NOTICES.md">all credits</a></sub></p>
 
