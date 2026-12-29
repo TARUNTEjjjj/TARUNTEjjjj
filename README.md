@@ -15,13 +15,13 @@ I’m Tarun Tej. I build interactive maps and scientific tools with **TypeScript
 
 At Outlier and Mercor, I compare model responses, review AI-generated code and design prompts that expose reasoning errors. I’m interested in opportunities in scientific computing, machine learning, systems programming, interactive graphics and AI evaluation.
 
-[Portfolio](https://tarun-tej.pages.dev/) · [Latest portfolio preview](https://86a496e3.tarun-tej.pages.dev/) · [Repositories](https://github.com/TARUNTEjjjj?tab=repositories) · [Contribution grid](https://github.com/TARUNTEjjjj?tab=overview#js-contribution-activity-description)
+[Portfolio](https://tarun-tej.pages.dev/) · [Repositories](https://github.com/TARUNTEjjjj?tab=repositories) · [Contribution grid](https://github.com/TARUNTEjjjj?tab=overview#js-contribution-activity-description)
 
 ## StormSignal · From globe to street level
 
-[![Chennai at zoom 16.7 in StormSignal, showing mapped buildings around Jawaharlal Nehru Stadium](assets/stormsignal-chennai.png)](https://c1e94dc9.stormsignal-weather.pages.dev/)
+[![Chennai at zoom 16.7 in StormSignal, showing mapped buildings around Jawaharlal Nehru Stadium](assets/stormsignal-chennai.png)](https://stormsignal-weather.pages.dev/)
 
-[Explore the preview](https://c1e94dc9.stormsignal-weather.pages.dev/) · [Live site](https://stormsignal-weather.pages.dev/) · [Review the changes](https://github.com/TARUNTEjjjj/stormsignal/compare/16ec1bb7933b49374c26ac3d31d3076a44fcd377...a3b02d8e410de4ed74b009329c42440830cbe8f9) · [Map coverage and tests](https://github.com/TARUNTEjjjj/stormsignal/blob/main/docs/street-map-and-capacity.md)
+[Open StormSignal](https://stormsignal-weather.pages.dev/) · [Review the changes](https://github.com/TARUNTEjjjj/stormsignal/compare/16ec1bb7933b49374c26ac3d31d3076a44fcd377...7ec61d2b4e5d2189f78f32aed7fd77e65bbb2814) · [Map coverage and tests](https://github.com/TARUNTEjjjj/stormsignal/blob/main/docs/street-map-and-capacity.md)
 
 Open **Full workspace → Explore 3D buildings**. Zoom to level 20, switch between the tilted and overhead views, then return to the globe. The street map uses [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap](https://www.openstreetmap.org/copyright). Building coverage varies and heights may be estimated.
 
@@ -34,23 +34,25 @@ I spread out automatic warning checks and limited the number of simultaneous req
 
 The globe uses three.js, custom shaders and NASA imagery. Data saver mode skips the 3D scene and background polling. Offline mode keeps dated briefings available.
 
-I ran 888 automated tests and checked the Chennai preview with a mouse and emulated touch. A local test of 25,000 follow-up requests over 35 seconds passed with simulated providers. Hosted capacity for 25,000 concurrent users remains unverified.
+I ran 890 automated tests and checked the live Chennai view with a mouse and emulated touch. The warning parser now spends less time reading unrelated districts while still validating the whole XML document. In a local Worker test, average CPU time on a 1 MB feed fell from 16.0 ms to 5.9 ms. Cold starts can take longer.
+
+The warning handler also passed a local test of 25,000 follow-up requests over 35 seconds with simulated providers. These tests measure specific parts of the app. Live user capacity depends on the network, device graphics and data providers. [Measurements and limitations](https://github.com/TARUNTEjjjj/stormsignal/blob/main/docs/deployment.md)
 
 </details>
 
 ## Interactive projects
 
-The preview links open the builds I tested in December 2026. Live sites can run earlier releases.
+The live links open the published builds. Vedaris is still in preview while device and accessibility checks are pending.
 
-| Project | Recent work | Preview |
+| Project | Recent work | Try it |
 | --- | --- | --- |
-| [Attention Atlas](https://github.com/TARUNTEjjjj/attention-atlas) | Step through a network, switch to a top view and recover the scene after a graphics reset. | [Open](https://2d43c0e3.attention-atlas.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/attention-atlas/compare/f992ecc9eee0ad89a7340fa8d36e6f884b60693f...9b909dffc41f75f0fcae650f8d415e4e974dc9fc) |
-| [Avenquellis](https://github.com/TARUNTEjjjj/avenquellis-web) | Restore the 3D camera, cancel question generation and recover offline files. Hosted AI grading and handwriting are disabled in this preview. | [Open](https://c4b7f812.avenquellis.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/avenquellis-web/compare/8a1686961fa1a8dd353000144ddb61b20d9e17ea...496c6bfbb250d41024d612bd19950fbd6899eff8) |
-| [Axiom SAT Math](https://github.com/TARUNTEjjjj/axiom-sat) | Resume one-finger rotation after a pinch and keep timed grading consistent across tabs. [Draft update](https://github.com/TARUNTEjjjj/axiom-sat/pull/18) | [Open](https://bdf063a0.axiom-sat.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/axiom-sat/compare/2e4536c1aeaeaed75858c9bc53a7a810b0ae576f...912476a84b874aa77d9382de303e95977358db18) |
-| [Forge Learning Academy](https://github.com/TARUNTEjjjj/forge-learning-academy) | Pause the 3D map offscreen and recover the Python runtime after a failed file check. All 16 hosted Python scenarios passed. | [Open](https://f1c747ed.forge-learning-academy.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/forge-learning-academy/compare/22a4d485dc9ab3fb47b0bb37b98bddad6eb6d4b2...3875134e8c431561bb11745766b660b9ef5e0914) |
-| [Neural Math Lab](https://github.com/TARUNTEjjjj/neural-math-lab) | Explore 3D loss surfaces and track lessons across tabs in the same browser. The Python implementation includes numerical gradient checks. | [Open](https://584a22ca.neural-math-lab.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/neural-math-lab/compare/d0e6425e84960c526211d4a8a279e00367087e6a...8645226cca6fe257b9fd18769d89e3b5d6e14b5e) |
-| [3D Portfolio](https://github.com/TARUNTEjjjj/tarun-tej-portfolio) | Orbit with the keyboard and keep filters through reloads. The optional compressed 3D library transfer fell from 422 KB to 140 KB. | [Open](https://86a496e3.tarun-tej.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/tarun-tej-portfolio/compare/962aff2d21acf794089000bcf7966bb34c969ae6...55e94975bd5964187684583a49f0635a505dedef) |
-| [Vedaris JEE](https://github.com/TARUNTEjjjj/vedaris-jee) | Reuse chemistry meshes and share verified paper downloads. The automated browser suite passed 43 checks. Manual accessibility and device checks are pending. | [Open](https://76851bf3.vedaris-jee.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/vedaris-jee/compare/9da6c5eeaada5181807072775df897186c56becc...a74b90230795e5490e5b82a0d7a93b99e5f384cc) |
+| [Attention Atlas](https://github.com/TARUNTEjjjj/attention-atlas) | Step through a network, switch to a top view and recover the scene after a graphics reset. | [Live](https://attention-atlas.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/attention-atlas/compare/f992ecc9eee0ad89a7340fa8d36e6f884b60693f...9b909dffc41f75f0fcae650f8d415e4e974dc9fc) |
+| [Avenquellis](https://github.com/TARUNTEjjjj/avenquellis-web) | Restore the 3D camera, cancel question generation and recover offline files. Hosted grading and handwriting share a daily AI allowance. | [Live](https://avenquellis.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/avenquellis-web/compare/8a1686961fa1a8dd353000144ddb61b20d9e17ea...496c6bfbb250d41024d612bd19950fbd6899eff8) |
+| [Axiom SAT Math](https://github.com/TARUNTEjjjj/axiom-sat) | Resume one-finger rotation after a pinch and keep timed grading consistent across tabs. [Merged update](https://github.com/TARUNTEjjjj/axiom-sat/pull/18) | [Live](https://axiom-sat.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/axiom-sat/compare/2e4536c1aeaeaed75858c9bc53a7a810b0ae576f...912476a84b874aa77d9382de303e95977358db18) |
+| [Forge Learning Academy](https://github.com/TARUNTEjjjj/forge-learning-academy) | Pause the 3D map offscreen and recover the Python runtime after a failed file check. All 16 hosted Python scenarios passed. | [Live](https://forge-learning-academy.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/forge-learning-academy/compare/22a4d485dc9ab3fb47b0bb37b98bddad6eb6d4b2...3875134e8c431561bb11745766b660b9ef5e0914) |
+| [Neural Math Lab](https://github.com/TARUNTEjjjj/neural-math-lab) | Explore 3D loss surfaces and track lessons across tabs in the same browser. The Python implementation includes numerical gradient checks. | [Live](https://neural-math-lab.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/neural-math-lab/compare/d0e6425e84960c526211d4a8a279e00367087e6a...8645226cca6fe257b9fd18769d89e3b5d6e14b5e) |
+| [3D Portfolio](https://github.com/TARUNTEjjjj/tarun-tej-portfolio) | Orbit with the keyboard and keep filters through reloads. The optional compressed 3D library transfer fell from 422 KB to 140 KB. | [Live](https://tarun-tej.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/tarun-tej-portfolio/compare/962aff2d21acf794089000bcf7966bb34c969ae6...55e94975bd5964187684583a49f0635a505dedef) |
+| [Vedaris JEE](https://github.com/TARUNTEjjjj/vedaris-jee) | Reuse chemistry meshes and share verified paper downloads. The automated browser suite passed 43 checks. Manual accessibility and device checks are pending. | [Preview](https://76851bf3.vedaris-jee.pages.dev/) · [Diff](https://github.com/TARUNTEjjjj/vedaris-jee/compare/9da6c5eeaada5181807072775df897186c56becc...a74b90230795e5490e5b82a0d7a93b99e5f384cc) |
 
 ## Systems, mathematics and developer tools
 
